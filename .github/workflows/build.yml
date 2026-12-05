@@ -1,0 +1,42 @@
+# Φτιάχνει αυτόματα .exe (Windows) και εκτελέσιμο Linux σε κάθε push στο main.
+# Τα αρχεία κατεβαίνουν από την καρτέλα Actions του repo στο GitHub.
+name: Build executables
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:          # κουμπί "Run workflow" για χειροκίνητο build
+
+env:
+  # Τα προγράμματα που θα γίνουν εκτελέσιμα: διαδρομές μέσα στο repo, χωρισμένες με κενό
+  APPS: "Password_v3.py"
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install libraries
+        run: pip install pyinstaller customtkinter anthropic pillow
+
+      - name: Build
+        shell: bash
+        run: |
+          for app in $APPS; do
+            pyinstaller --onefile --windowed --collect-data customtkinter \
+                        --name "$(basename "$app" .py)" "$app"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apps-${{ runner.os }}
+          path: dist/*

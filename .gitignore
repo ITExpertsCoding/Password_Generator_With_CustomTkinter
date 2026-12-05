@@ -1,0 +1,12 @@
+# Αρχεία που φτιάχνει το PyInstaller: δεν ανεβαίνουν στο GitHub
+build/
+dist/
+*.spec
+
+# Περιβάλλον Python
+.venv/
+venv/
+__pycache__/
+
+# Αρχεία με κλειδιά ή μυστικά
+.env
