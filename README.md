@@ -2,7 +2,8 @@
 
 A desktop app in Python that generates random, strong passwords and encrypts / decrypts them with the Caesar cipher. Built with [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) by IT Experts.
 
-![Password Generator v3](screenshots/password_v3.png)
+<img width="480" height="800" alt="password_v3" src="https://github.com/user-attachments/assets/c683d5b8-e3d8-4ca6-a557-43b4d3cd2b67" />
+
 
 ## Features
 
